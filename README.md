@@ -2,6 +2,8 @@
 
 Proposta de site para a **Chaves & Firmino Advogados Associados** (Brasília e Caruaru), com foco em direito médico do lado do médico e da clínica. Site estático: HTML, CSS e JavaScript puro, sem build e sem bibliotecas.
 
+No ar em https://guleite.github.io/chaves-firmino/ (GitHub Pages, branch main). A página tem noindex e o robots.txt bloqueia buscadores, porque é uma proposta.
+
 ## Como abrir
 
 Qualquer servidor estático na pasta serve. Exemplo:
