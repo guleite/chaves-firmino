@@ -174,8 +174,9 @@ address { font-style: normal; }
 .dia__abre { margin-top: auto; padding-top: calc(var(--topo) + 28px); padding-bottom: 0; }
 .dia__abre, .dia__guia { text-shadow: 0 1px 14px rgba(15, 14, 13, .35); }
 .dia__titulo {
-  font-family: var(--serif); font-size: clamp(40px, 5vw, 80px); line-height: 1.02;
-  letter-spacing: -.012em;
+  --tit: clamp(40px, 5vw, 80px);
+  font-family: var(--serif); font-size: var(--tit); line-height: 1.02;
+  letter-spacing: -.012em; text-wrap: balance;
 }
 .dia__linha {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -183,6 +184,17 @@ address { font-style: normal; }
 }
 .dia__sub { max-width: 600px; margin: 0; font-size: 18px; color: rgba(243, 240, 234, .86); }
 .dia__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+
+/* computador: o título ocupa só a coluna da esquerda e termina onde começa o botão.
+   A fonte encolhe se for preciso para caber sempre em duas linhas (o texto mede 11,75 em). */
+@media (min-width: 1000px) {
+  .dia__abre { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; container-type: inline-size; }
+  .dia__titulo { grid-column: 1; font-size: min(var(--tit), calc((100cqi - 400px) * .084)); text-wrap: wrap; }
+  .dia__linha { display: contents; }
+  .dia__sub, .dia__acoes { margin-top: clamp(22px, 3.4vh, 36px); }
+  .dia__sub { grid-column: 1; padding-right: 56px; }
+  .dia__acoes { grid-column: 2; }
+}
 
 /* Um dia na saúde: guia, nota e régua */
 .dia__painel { margin-top: clamp(36px, 9vh, 110px); padding-bottom: clamp(8px, 1.6vh, 18px); }
@@ -704,12 +716,15 @@ body.pul-aberto { overflow: hidden; }
 /* telas baixas: a régua precisa aparecer sem rolar */
 @media (min-width: 761px) and (max-height: 860px) {
   .dia__abre { padding-top: calc(var(--topo) + 20px); }
-  .dia__titulo { font-size: clamp(38px, 4.4vw, 66px); }
+  .dia__titulo { --tit: clamp(38px, 4.4vw, 66px); }
   .dia__linha { margin-top: 18px; }
   .dia__sub { font-size: 16.5px; }
   .dia__painel { margin-top: clamp(28px, 6vh, 60px); }
   .nota__fala { font-size: clamp(19px, 1.55vw, 23px); }
   .nota__resp { font-size: 14px; }
+}
+@media (min-width: 1000px) and (max-height: 860px) {
+  .dia__sub, .dia__acoes { margin-top: 18px; }
 }
 @media (min-width: 761px) and (max-height: 700px) {
   .dia__sub { display: none; }
@@ -784,7 +799,6 @@ body.pul-aberto { overflow: hidden; }
   .marca__nome small { letter-spacing: .26em; }
   .topo__wa { display: none; }
   .dia__abre { padding-top: calc(var(--topo) + 72px); }
-  .dia__quebra { display: none; }
   .dia__titulo { font-size: clamp(32px, 9vw, 40px); line-height: 1.06; text-wrap: balance; }
   .dia__linha { display: block; margin-top: 16px; }
   .dia__sub { font-size: 15.5px; }
